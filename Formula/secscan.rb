@@ -3,8 +3,8 @@ class Secscan < Formula
 
   desc "Multi-scanner security CLI — deps/sast/secrets/dast/iast/sbom/image/apifuzz/supply/config"
   homepage "https://github.com/shunsukesuetsugu-prog/secscan"
-  url "https://files.pythonhosted.org/packages/d5/6d/7b28d123696795b780e3123eca5f617e9efc89940988c09535b03bf79099/shun_secscan-0.19.0.tar.gz"
-  sha256 "83effac6e9ef6238b65b8e0f7c4c7359b504956a88cfbf4dd216cb56d3b636b5"
+  url "https://files.pythonhosted.org/packages/78/a1/43ef3650e8e9c70915b8986ffec4d893b17007be0c669f0d0ce43dff228a/shun_secscan-0.20.0.tar.gz"
+  sha256 "c4cc50a4b11f792a3ef5e6c8d13303edae067f169dca3e923c9a2488085b14ef"
   license "MIT"
 
   depends_on "python@3.12"
@@ -34,7 +34,7 @@ class Secscan < Formula
     # liveness check; deeper scanner subcommands need external
     # tools (gitleaks, semgrep, docker, ...) that brew test
     # cannot rely on.
-    assert_match "secscan 0.19.0", shell_output("#{bin}/secscan --version")
+    assert_match "secscan 0.20.0", shell_output("#{bin}/secscan --version")
     # ``--help`` succeeds and lists every registered scanner.
     help_text = shell_output("#{bin}/secscan --help")
     %w[secrets deps sast dast config image sbom apifuzz iast supply all baseline].each do |sub|
